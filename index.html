@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蝉鸣合唱同步模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦗 蝉鸣合唱同步模拟</h1>
+            <div class="score-display">
+                <span>同步度: <span id="syncLevel">0</span>%</span>
+                <span>得分: <span id="score">0</span></span>
+            </div>
+        </header>
+        
+        <main>
+            <div class="canvas-container">
+                <canvas id="simulationCanvas"></canvas>
+            </div>
+            
+            <div class="control-panel">
+                <div class="control-group">
+                    <label>🦗 蝉种选择</label>
+                    <select id="speciesSelect" class="species-select">
+                        <option value="meimuna">🦗 黑蚱蝉 - 响亮持续</option>
+                        <option value="cryptotympana">🔴 红蝉 - 深沉有力</option>
+                        <option value="graptopsaltria">🟤 蟪蛄 - 高而短促</option>
+                        <option value="leptosemia">🟢 春蝉 - 轻柔动听</option>
+                        <option value="oriental">🟣 寒蝉 - 凄凉悲切</option>
+                    </select>
+                    <div id="speciesDescription" class="species-desc">最常见的蝉种，叫声响亮持续</div>
+                </div>
+
+                <div class="control-group">
+                    <label>🌡️ 温度: <span id="tempValue">25</span>°C</label>
+                    <input type="range" id="temperature" min="0" max="40" value="25">
+                    <div class="control-desc">高温加速鸣叫频率，≤5°C停止活动</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>☀️ 光照强度: <span id="lightValue">50</span>%</label>
+                    <input type="range" id="light" min="0" max="100" value="50">
+                    <div class="control-desc">强光增强耦合强度</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>🦗 蝉数量: <span id="cicadaValue">20</span></label>
+                    <input type="range" id="cicadaCount" min="5" max="50" value="20">
+                </div>
+
+                <div class="control-group">
+                    <label>🔊 音量: <span id="volumeValue">30</span>%</label>
+                    <input type="range" id="volume" min="0" max="100" value="30">
+                    <button id="audioToggle" class="audio-btn">🔇 开启声音</button>
+                </div>
+                
+                <div class="button-group">
+                    <button id="startBtn">开始模拟</button>
+                    <button id="resetBtn">重置</button>
+                    <button id="recordBtn">记录数据</button>
+                </div>
+                
+                <div class="stats-panel">
+                    <h3>实时统计</h3>
+                    <div class="stat-item">
+                        <span>活跃蝉数量:</span>
+                        <span id="activeCicadas">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>平均频率:</span>
+                        <span id="avgFrequency">0</span> Hz
+                    </div>
+                    <div class="stat-item">
+                        <span>耦合强度:</span>
+                        <span id="couplingStrength">0</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <div class="waveform-container">
+            <h3>鸣叫波形图</h3>
+            <canvas id="waveformCanvas"></canvas>
+        </div>
+    </div>
+    
+    <script src="species-config.js"></script>
+    <script src="oscillator.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="simulation.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
